@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react'
+﻿import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { content } from '../data/content'
@@ -17,9 +17,11 @@ export default function ProcessPinned({ tier }) {
   useLayoutEffect(() => {
     if (tier.reducedMotion) return undefined
 
+    const coarse = window.matchMedia('(pointer: coarse)').matches
     const media = gsap.matchMedia()
 
     media.add('(min-width: 901px)', () => {
+      if (coarse) return undefined
       const copies = gsap.utils.toArray('.process-step__copy', sectionRef.current)
       const numbers = gsap.utils.toArray('.process-step__number', sectionRef.current)
       const images = gsap.utils.toArray('.process-image', sectionRef.current)
@@ -105,7 +107,7 @@ export default function ProcessPinned({ tier }) {
                     background: `linear-gradient(135deg, ${step.gradient[0]}, ${step.gradient[1]})`,
                   }}
                 >
-                  <img src={step.image} alt={step.title} onError={hideMissingImage} />
+                  <img src={step.image} alt={step.title} loading="lazy" decoding="async" width="1200" height="900" onError={hideMissingImage} />
                 </div>
               </div>
             ))}
@@ -121,7 +123,7 @@ export default function ProcessPinned({ tier }) {
                 }}
               >
                 <span className="process-image__number">{step.number}</span>
-                <img src={step.image} alt="" onError={hideMissingImage} />
+                <img src={step.image} alt="" loading="lazy" decoding="async" width="1200" height="900" onError={hideMissingImage} />
               </div>
             ))}
           </div>
@@ -130,3 +132,5 @@ export default function ProcessPinned({ tier }) {
     </section>
   )
 }
+
+

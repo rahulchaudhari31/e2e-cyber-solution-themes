@@ -1,0 +1,22 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b0b0b"/>
+      <stop offset="55%" stop-color="#15110d"/>
+      <stop offset="100%" stop-color="#08130d"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff6a1a"/>
+      <stop offset="50%" stop-color="#ffb83d"/>
+      <stop offset="100%" stop-color="#22d66f"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="920" cy="280" r="220" fill="none" stroke="rgba(255,106,26,0.35)" stroke-width="1.5"/>
+  <circle cx="920" cy="280" r="150" fill="none" stroke="rgba(34,214,111,0.28)" stroke-width="1.5"/>
+  <circle cx="920" cy="280" r="80" fill="none" stroke="rgba(255,184,61,0.35)" stroke-width="1.5"/>
+  <text x="96" y="250" font-family="Georgia, 'Times New Roman', serif" font-size="128" font-style="italic" fill="#f6f2e9">Creative</text>
+  <text x="96" y="380" font-family="Georgia, 'Times New Roman', serif" font-size="128" font-style="italic" fill="url(#accent)">Chaos.</text>
+  <text x="98" y="450" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="rgba(246,242,233,0.72)" letter-spacing="4">E2E CYBER SOLUTIONS  ·  BIRMINGHAM, UK</text>
+  <rect x="96" y="500" width="320" height="4" rx="2" fill="url(#accent)"/>
+</svg>

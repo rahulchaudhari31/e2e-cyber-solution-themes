@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react'
+﻿import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import MagneticButton from '../components/ui/MagneticButton'
 import { useBirminghamClock } from '../hooks/useBirminghamClock'
@@ -87,7 +87,7 @@ export default function Hero({ ready, tier }) {
 
         <p className="hero__subtitle">{hero.subtitle}</p>
 
-        <MagneticButton href={hero.buttonHref}>{hero.button}</MagneticButton>
+        <MagneticButton to={hero.buttonHref.startsWith('/') ? hero.buttonHref : undefined} href={hero.buttonHref}>{hero.button}</MagneticButton>
       </div>
 
       <footer className="hero__bottom hero-meta">
@@ -108,3 +108,4 @@ export default function Hero({ ready, tier }) {
     </section>
   )
 }
+

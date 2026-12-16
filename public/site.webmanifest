@@ -1,0 +1,10 @@
+﻿{
+  "name": "E2E Cyber Solutions",
+  "short_name": "E2E Cyber",
+  "icons": [
+    { "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any" }
+  ],
+  "theme_color": "#050505",
+  "background_color": "#050505",
+  "display": "standalone"
+}

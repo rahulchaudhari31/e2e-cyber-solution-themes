@@ -1,4 +1,30 @@
+﻿# Dependencies
 node_modules
+server/node_modules
+
+# Build output
 dist
+
+# Env/secrets
+.env
+.env.*
+!.env.example
+server/.env
+server/.env.*
+!server/.env.example
+
+# Logs
+*.log
+npm-debug.log*
+server/_out.log
+server/_err.log
+
+# OS/editor
 .DS_Store
-*.local
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+
+# Runtime data
+server/data/*.json
+!server/data/.gitkeep

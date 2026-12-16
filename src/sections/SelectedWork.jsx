@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react'
+﻿import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { content } from '../data/content'
@@ -17,9 +17,11 @@ export default function SelectedWork({ tier }) {
   useLayoutEffect(() => {
     if (tier.reducedMotion) return undefined
 
+    const coarse = window.matchMedia('(pointer: coarse)').matches
     const media = gsap.matchMedia()
 
     media.add('(min-width: 901px)', () => {
+      if (coarse) return undefined
       const track = trackRef.current
       if (!track) return undefined
 
@@ -95,7 +97,7 @@ export default function SelectedWork({ tier }) {
                   }}
                 >
                   {project.image ? (
-                    <img src={project.image} alt={project.title} onError={hideMissingImage} />
+                    <img src={project.image} alt={project.title} loading="lazy" decoding="async" width="1200" height="800" onError={hideMissingImage} />
                   ) : (
                     <span className="work-screen__label">{project.title}</span>
                   )}
@@ -116,3 +118,5 @@ export default function SelectedWork({ tier }) {
     </section>
   )
 }
+
+

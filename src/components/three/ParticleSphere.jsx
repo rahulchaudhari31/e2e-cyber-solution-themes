@@ -1,11 +1,11 @@
-import { useEffect, useMemo, useRef } from 'react'
+﻿import { useEffect, useMemo, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { createShapeTargets } from './shapes'
 import { particleFragmentShader, particleVertexShader } from './shaders/particleShaders'
 import { morphState, resetMorph } from '../../lib/scrollMorph'
 
-export default function ParticleSphere({ tier, mode = 'home', shapeIndex = 0, palette = 0 }) {
+export default function ParticleSphere({ tier, mode = 'home', shapeIndex = 0, palette = 0, active = true }) {
   const isPageScene = mode === 'page'
   const groupRef = useRef(null)
   const pointer = useRef({ x: 0, y: 0, active: false })
@@ -114,7 +114,7 @@ export default function ParticleSphere({ tier, mode = 'home', shapeIndex = 0, pa
   )
 
   useFrame((state, delta) => {
-    if (!tier.animated) return
+    if (!tier.animated || !active) return
 
     uniforms.uTime.value = state.clock.elapsedTime
     uniforms.uPixelRatio.value = state.gl.getPixelRatio()

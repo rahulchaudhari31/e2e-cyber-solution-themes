@@ -1,4 +1,4 @@
-export function apiNotFoundHandler(req, res) {
+﻿export function apiNotFoundHandler(req, res) {
   res.status(404).json({
     ok: false,
     error: {
@@ -59,3 +59,4 @@ export function errorHandler(err, _req, res, _next) {
     },
   })
 }
+

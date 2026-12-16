@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react'
+﻿import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import MagneticButton from '../components/ui/MagneticButton'
@@ -73,9 +73,10 @@ export default function AboutIntro({ tier }) {
         </div>
       </div>
 
-      <MagneticButton className="about-button" href={about.buttonHref}>
+      <MagneticButton className="about-button" to={about.buttonHref.startsWith('/') ? about.buttonHref : undefined} href={about.buttonHref}>
         {about.button}
       </MagneticButton>
     </section>
   )
 }
+
