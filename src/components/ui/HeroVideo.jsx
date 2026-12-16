@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 
 export default function HeroVideo({ enabled }) {
   const [visible, setVisible] = useState(() => !document.hidden)

@@ -1,5 +1,5 @@
-﻿:root {
-  --ink: #050505;
+:root {
+  --ink: #060907;
   --paper: #f6f2e9;
   --muted: rgba(246, 242, 233, 0.58);
   --line: rgba(246, 242, 233, 0.16);
@@ -52,34 +52,29 @@ a {
 .hero-video-layer {
   position: fixed;
   inset: 0;
-  z-index: 0;
+  z-index: -1;
   overflow: hidden;
   pointer-events: none;
-  background:
-    radial-gradient(circle at 72% 42%, rgba(255, 106, 26, 0.12), transparent 38%),
-    radial-gradient(circle at 18% 82%, rgba(34, 214, 111, 0.08), transparent 42%),
-    #050505;
+  background: #060907;
 }
 
 .hero-video-layer video {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.28;
+  opacity: 0.24;
 }
 
 .hero-video-overlay {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(180deg, rgba(5, 5, 5, 0.72) 0%, rgba(5, 5, 5, 0.35) 42%, rgba(5, 5, 5, 0.92) 100%),
-    radial-gradient(circle at 50% 50%, transparent 20%, rgba(5, 5, 5, 0.58) 100%);
+  background: rgba(6, 9, 7, 0.72);
 }
 
 .particle-scene {
   position: fixed;
   inset: 0;
-  z-index: 1;
+  z-index: 0;
   pointer-events: none;
 }
 
@@ -129,7 +124,7 @@ a {
   display: grid;
   grid-template-rows: auto 1fr auto;
   min-height: 100svh;
-  padding: clamp(22px, 3.4vw, 56px);
+  padding: clamp(104px, 7.5vw, 128px) clamp(22px, 3.4vw, 56px) clamp(22px, 3.4vw, 56px);
   position: relative;
 }
 
@@ -168,14 +163,16 @@ a {
 }
 
 .hero__center {
+  position: relative;
+  z-index: 2;
   align-self: center;
   width: min(100%, 1480px);
   margin: 0 auto;
-  padding: 6vh 0 4vh;
+  padding: 4vh 0 4vh;
 }
 
 .hero__eyebrow {
-  margin: 0 0 clamp(18px, 2.6vw, 38px);
+  margin: 0 0 clamp(18px, 2.6vw, 34px);
   color: var(--muted);
   font-size: clamp(0.68rem, 0.9vw, 0.78rem);
   letter-spacing: 0.24em;
@@ -184,11 +181,11 @@ a {
 
 .hero__title {
   margin: 0;
-  max-width: 1120px;
-  font-size: clamp(4.4rem, 13vw, 12.4rem);
+  max-width: 60%;
+  font-size: clamp(56px, 11vw, 180px);
   font-weight: 600;
-  letter-spacing: -0.075em;
-  line-height: 0.82;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
   text-transform: uppercase;
 }
 
@@ -198,7 +195,7 @@ a {
 }
 
 .hero-title__line--offset {
-  margin-left: clamp(0px, 8vw, 150px);
+  margin-left: clamp(0px, 5vw, 96px);
 }
 
 .hero-word {
@@ -209,15 +206,15 @@ a {
   font-family: 'Instrument Serif', Georgia, serif;
   font-style: italic;
   font-weight: 400;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.02em;
   text-transform: none;
 }
 
 .hero-char-mask {
   display: inline-block;
   overflow: hidden;
-  padding: 0.12em 0.015em 0.09em;
-  margin: -0.12em -0.015em -0.09em;
+  padding: 0.12em 0.02em 0.1em;
+  margin: -0.12em -0.02em -0.1em;
   vertical-align: bottom;
 }
 
@@ -1183,7 +1180,8 @@ a {
   }
 
   .hero__title {
-    font-size: clamp(3.7rem, 15vw, 8rem);
+    max-width: 100%;
+    font-size: clamp(56px, 11vw, 180px);
   }
 
   .hero-title__line--offset {
@@ -1362,7 +1360,7 @@ a {
 
 @media (max-width: 560px) {
   .hero {
-    padding: 20px;
+    padding: 96px 20px 24px;
   }
 
   .hero__center {
@@ -1370,8 +1368,10 @@ a {
   }
 
   .hero__title {
-    font-size: clamp(3.1rem, 17vw, 5.6rem);
-    letter-spacing: -0.065em;
+    max-width: 100%;
+    font-size: clamp(56px, 11vw, 180px);
+    letter-spacing: -0.02em;
+    line-height: 0.95;
   }
 
   .hero__scroll-line {
@@ -1757,11 +1757,11 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible), input:focus:not(:
   .process-progress, .process-images { display: none !important; }
   .process-step__copy { opacity: 1 !important; visibility: visible !important; transform: none !important; position: static !important; }
   .process-step__number { opacity: 1 !important; transform: none !important; }
-  .hero__title { font-size: clamp(3.2rem, 16vw, 8rem); }
+  .hero__title { max-width: 100%; font-size: clamp(56px, 11vw, 180px); letter-spacing: -0.02em; line-height: 0.95; }
   .hero-title__line { white-space: normal; }
 }
 @media (max-width: 360px) {
-  .hero__title { font-size: clamp(2.8rem, 17vw, 4.8rem); }
+  .hero__title { font-size: clamp(44px, 14vw, 56px); }
   .contact-form-panel { padding: 18px 14px; }
   .navbar__brand { font-size: 0.92rem; }
 }

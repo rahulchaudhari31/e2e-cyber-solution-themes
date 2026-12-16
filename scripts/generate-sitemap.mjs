@@ -1,4 +1,4 @@
-﻿import fs from 'node:fs'
+import fs from 'node:fs'
 import path from 'node:path'
 
 const site = (process.env.VITE_SITE_URL || 'https://www.e2ecybersolutions.com').replace(/\/$/, '')

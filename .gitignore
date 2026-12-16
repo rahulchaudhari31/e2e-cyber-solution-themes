@@ -1,4 +1,4 @@
-﻿# Dependencies
+# Dependencies
 node_modules
 server/node_modules
 
@@ -28,3 +28,5 @@ Thumbs.db
 # Runtime data
 server/data/*.json
 !server/data/.gitkeep
+.vercel
+.env*

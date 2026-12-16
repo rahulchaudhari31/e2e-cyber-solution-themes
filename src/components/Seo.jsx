@@ -1,4 +1,4 @@
-﻿import { Helmet } from 'react-helmet-async'
+import { Helmet } from 'react-helmet-async'
 import { useLocation } from 'react-router-dom'
 
 const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://www.e2ecybersolutions.com').replace(/\/$/, '')

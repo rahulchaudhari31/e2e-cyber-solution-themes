@@ -1,4 +1,4 @@
-﻿import Seo from '../components/Seo'
+import Seo from '../components/Seo'
 import PageHero from '../components/PageHero'
 import Reveal from '../components/Reveal'
 import Icon from '../components/ui/Icon'

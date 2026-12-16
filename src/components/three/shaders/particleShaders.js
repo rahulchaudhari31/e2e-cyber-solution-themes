@@ -3,10 +3,12 @@ export const particleVertexShader = /* glsl */ `
   attribute vec3 aLaptop;
   attribute vec3 aShield;
   attribute vec3 aWave;
+  attribute vec3 aIntroOffset;
   attribute float aRandom;
 
   uniform float uTime;
   uniform float uMorph;
+  uniform float uIntro;
   uniform float uFromIndex;
   uniform float uTargetIndex;
   uniform float uSize;
@@ -16,7 +18,11 @@ export const particleVertexShader = /* glsl */ `
   uniform vec3 uMouse;
 
   varying float vNoise;
+  varying float vPosMix;
   varying float vAlpha;
+  varying float vDepthFade;
+  varying float vDepthShade;
+  varying float vIntroAlpha;
 
   vec3 mod289(vec3 x) {
     return x - floor(x * (1.0 / 289.0)) * 289.0;
@@ -110,23 +116,38 @@ export const particleVertexShader = /* glsl */ `
     float morph = smoothstep(0.0, 1.0, uMorph);
     vec3 pos = mix(from, to, morph);
 
-    float noise = snoise(pos * 0.42 + vec3(uTime * 0.075));
-    float breathing = sin(uTime * 0.65 + aRandom * 6.2831853) * 0.5 + 0.5;
-    float motion = (noise * 0.12 + breathing * 0.035) * (1.0 - uReduced);
-    pos += normalize(pos + vec3(0.0001)) * motion;
+    // Spread particles slightly wider mid-morph so transitions never bunch
+    float morphSpread = sin(morph * 3.14159265) * 0.38;
+    pos += normalize(pos + vec3(0.0001)) * morphSpread;
+
+    float noise = snoise(pos * 1.05 + vec3(uTime * 0.14));
+    float radiusLen = length(pos);
+    float breath = noise * 0.03 * radiusLen * (1.0 - uReduced);
+    pos += normalize(pos + vec3(0.0001)) * breath;
+
+    // Intro assembly from scattered positions over 1.6s (easeOutExpo)
+    pos = mix(pos + aIntroOffset, pos, uIntro);
 
     vec2 delta = pos.xy - uMouse.xy;
     float distanceToMouse = length(delta);
-    float force = (1.0 - smoothstep(0.0, 1.85, distanceToMouse)) * uMouseStrength;
-    force *= 0.55 + aRandom * 0.45;
-    pos.xy += normalize(delta + vec2(0.0001)) * force * 0.9;
+    float force = (1.0 - smoothstep(0.0, 0.35, distanceToMouse)) * uMouseStrength;
+    force *= 0.65 + aRandom * 0.35;
+    pos.xy += normalize(delta + vec2(0.0001)) * force * 0.28;
 
+    vec4 mvCenter = modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0);
     vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
     gl_Position = projectionMatrix * mvPosition;
-    gl_PointSize = uSize * uPixelRatio * (8.0 / max(0.1, -mvPosition.z)) * (0.7 + aRandom * 0.65);
 
+    float ptSize = mix(1.5, 2.6, aRandom) * uSize * (6.0 / max(0.5, -mvPosition.z)) * uPixelRatio;
+    gl_PointSize = clamp(ptSize, 1.0, 3.0);
+
+    float frontFactor = smoothstep(-0.45, 0.45, mvPosition.z - mvCenter.z);
+    vDepthFade = mix(0.25, 1.0, frontFactor);
+    vDepthShade = mix(0.68, 1.0, frontFactor);
     vNoise = noise * 0.5 + 0.5;
-    vAlpha = 0.55 + aRandom * 0.45;
+    vPosMix = clamp(pos.y * 0.24 + pos.x * 0.20 + 0.5, 0.0, 1.0);
+    vAlpha = mix(0.24, 0.35, aRandom);
+    vIntroAlpha = smoothstep(0.0, 0.45, uIntro);
   }
 `
 
@@ -134,9 +155,14 @@ export const particleFragmentShader = /* glsl */ `
   precision highp float;
 
   uniform float uColorBias;
+  uniform float uOpacity;
 
   varying float vNoise;
+  varying float vPosMix;
   varying float vAlpha;
+  varying float vDepthFade;
+  varying float vDepthShade;
+  varying float vIntroAlpha;
 
   void main() {
     vec2 uv = gl_PointCoord - 0.5;
@@ -144,20 +170,28 @@ export const particleFragmentShader = /* glsl */ `
 
     if (distanceToCenter > 0.5) discard;
 
-    float halo = 1.0 - smoothstep(0.08, 0.5, distanceToCenter);
-    float core = 1.0 - smoothstep(0.0, 0.17, distanceToCenter);
-    float alpha = (halo * 0.52 + core * 0.68) * vAlpha;
+    float falloff = 1.0 - smoothstep(0.34, 0.5, distanceToCenter);
+    float alpha = falloff * vAlpha * vDepthFade * uOpacity * vIntroAlpha;
 
-    if (alpha < 0.01) discard;
+    if (alpha < 0.005) discard;
 
-    vec3 orange = vec3(1.0, 0.4157, 0.1020);
-    vec3 amber = vec3(1.0, 0.7216, 0.2196);
-    vec3 green = vec3(0.1333, 0.8392, 0.4353);
+    // Saturated palette capped <= 0.85 per channel (70% orange/amber, 30% green)
+    vec3 orange = vec3(0.85, 0.3534, 0.0867);     // #FF6A1A scaled <= 0.85
+    vec3 amber = vec3(0.85, 0.5400, 0.3067);      // #FFA25C scaled <= 0.85
+    vec3 green = vec3(0.1333, 0.8392, 0.4353);    // #22D66F
+    vec3 deepGreen = vec3(0.0549, 0.5608, 0.2902);// #0E8F4A
 
-    vec3 warm = mix(orange, amber, smoothstep(0.12, 0.64, vNoise));
-    vec3 cool = mix(amber, green, smoothstep(0.34, 0.94, vNoise));
-    vec3 color = mix(warm, cool, uColorBias);
+    vec3 warmColor = mix(orange, amber, smoothstep(0.2, 0.8, vNoise));
+    vec3 greenColor = mix(deepGreen, green, smoothstep(0.2, 0.8, vPosMix));
 
-    gl_FragColor = vec4(color * (0.78 + core * 0.55), alpha);
+    float blendField = clamp(vNoise * 0.65 + vPosMix * 0.35, 0.0, 1.0);
+    float greenThreshold = mix(0.54, 0.44, clamp(uColorBias, 0.0, 1.0));
+    float greenMask = smoothstep(greenThreshold, greenThreshold + 0.12, blendField);
+
+    vec3 color = mix(warmColor, greenColor, greenMask);
+    color *= vDepthShade;
+    color = min(color, vec3(0.9));
+
+    gl_FragColor = vec4(color, alpha);
   }
 `

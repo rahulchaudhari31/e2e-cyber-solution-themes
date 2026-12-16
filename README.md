@@ -1,4 +1,4 @@
-﻿# E2E Cyber Solutions
+# E2E Cyber Solutions
 
 Production-ready marketing site + contact backend for E2E Cyber Solutions (Birmingham, UK).
 

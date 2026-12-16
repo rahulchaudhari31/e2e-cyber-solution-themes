@@ -7,14 +7,14 @@ gsap.registerPlugin(ScrollTrigger)
 
 const stages = [
   { id: 'hero', shape: 0, palette: 0 },
-  { id: 'about', shape: 1, palette: 1 },
-  { id: 'services', shape: 2, palette: 0.5 },
-  { id: 'work', shape: 2, palette: 0.35 },
-  { id: 'process', shape: 3, palette: 0 },
-  { id: 'stats', shape: 3, palette: 0.2 },
-  { id: 'why-us', shape: 4, palette: 0.65 },
-  { id: 'tech', shape: 4, palette: 1 },
-  { id: 'contact', shape: 4, palette: 1 },
+  { id: 'about', shape: 1, palette: 0.2 },
+  { id: 'services', shape: 4, palette: 0.35 },
+  { id: 'work', shape: 4, palette: 0.3 },
+  { id: 'process', shape: 3, palette: 0.15 },
+  { id: 'stats', shape: 3, palette: 0.25 },
+  { id: 'why-us', shape: 3, palette: 0.2 },
+  { id: 'tech', shape: 4, palette: 0.4 },
+  { id: 'contact', shape: 3, palette: 0.15 },
 ]
 
 export function useScrollNarrative(enabled) {
@@ -24,24 +24,17 @@ export function useScrollNarrative(enabled) {
       return undefined
     }
 
-    let tween
-
     const activate = (index) => {
       const stage = stages[index]
       if (!stage) return
 
-      gsap.killTweensOf(morphState)
-      morphState.fromIndex = morphState.targetIndex
-      morphState.targetIndex = stage.shape
-      morphState.morph = morphState.fromIndex === stage.shape ? 1 : 0
+      if (morphState.targetIndex !== stage.shape) {
+        morphState.fromIndex = morphState.targetIndex
+        morphState.targetIndex = stage.shape
+      }
+      morphState.morph = 1
+      morphState.palette = stage.palette
       morphState.progress = index / (stages.length - 1)
-
-      tween = gsap.to(morphState, {
-        morph: 1,
-        palette: stage.palette,
-        duration: 1.1,
-        ease: 'power2.inOut',
-      })
     }
 
     const triggers = stages
@@ -81,8 +74,6 @@ export function useScrollNarrative(enabled) {
       cancelAnimationFrame(frame)
       window.removeEventListener('load', refresh)
       triggers.forEach((trigger) => trigger.kill())
-      gsap.killTweensOf(morphState)
-      tween?.kill()
     }
   }, [enabled])
 }

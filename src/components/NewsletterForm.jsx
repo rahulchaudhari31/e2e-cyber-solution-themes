@@ -1,4 +1,4 @@
-﻿import { useState } from 'react'
+import { useState } from 'react'
 
 export default function NewsletterForm() {
   const [email, setEmail] = useState('')
@@ -16,7 +16,7 @@ export default function NewsletterForm() {
     setMessage('')
     try {
       const apiBase = (import.meta.env.VITE_API_BASE || '').replace(/\/$/, '')
-      const res = await fetch(${apiBase}/api/newsletter, {
+      const res = await fetch(`${apiBase}/api/newsletter`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email }),

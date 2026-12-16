@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 
 const MOBILE_UA = /Android|iPhone|iPad|iPod|Windows Phone|Mobile/i
 const SOFTWARE_RENDERER = /swiftshader|software|llvmpipe|basic render|microsoft basic renderer/i
@@ -30,7 +30,7 @@ function detectDeviceTier() {
       lowGPU: false,
       lowPower: false,
       reducedMotion: false,
-      particleCount: 18000,
+      particleCount: 9000,
       pointerEffects: true,
       bloom: true,
       animated: true,
@@ -56,9 +56,9 @@ function detectDeviceTier() {
     lowGPU,
     lowPower,
     reducedMotion,
-    particleCount: lowPower ? 4500 : 18000,
+    particleCount: lowPower ? 3500 : 9000,
     pointerEffects: !lowPower && !reducedMotion && !touch,
-    bloom: !lowPower && !reducedMotion && !touch,
+    bloom: !mobile && !lowPower && !reducedMotion && !touch,
     animated: !reducedMotion,
   }
 }

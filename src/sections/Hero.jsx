@@ -1,4 +1,4 @@
-﻿import { useLayoutEffect, useRef } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import MagneticButton from '../components/ui/MagneticButton'
 import { useBirminghamClock } from '../hooks/useBirminghamClock'

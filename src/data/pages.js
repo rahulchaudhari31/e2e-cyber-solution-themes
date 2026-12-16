@@ -1,4 +1,4 @@
-﻿import { content } from './content'
+import { content } from './content'
 export const aboutPage = {
   seo: { title: 'About E2E Cyber Solutions', description: 'An integrated web development, marketing and creative agency connecting strategy, design and technology.' },
   title: 'Creative chaos, connected.',

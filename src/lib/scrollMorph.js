@@ -4,8 +4,8 @@ export const PALETTES = [0, 1, 0.5, 0, 1]
 
 export const morphState = {
   fromIndex: 0,
-  targetIndex: 1,
-  morph: 0,
+  targetIndex: 0,
+  morph: 1,
   palette: 0,
   progress: 0,
 }
@@ -27,8 +27,8 @@ export function setMorphFromProgress(progress) {
 
 export function resetMorph() {
   morphState.fromIndex = 0
-  morphState.targetIndex = 1
-  morphState.morph = 0
+  morphState.targetIndex = 0
+  morphState.morph = 1
   morphState.palette = 0
   morphState.progress = 0
 }

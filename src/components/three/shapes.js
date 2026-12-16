@@ -31,13 +31,13 @@ function buildSphere(count, random) {
     const y = 1 - (i / Math.max(1, count - 1)) * 2
     const radius = Math.sqrt(Math.max(0, 1 - y * y))
     const theta = i * goldenAngle
-    const jitter = 0.97 + random() * 0.06
+    const shellRadius = 1.35 + random() * 0.1
     write(
       out,
       i,
-      Math.cos(theta) * radius * 2.2 * jitter,
-      y * 2.2 * jitter,
-      Math.sin(theta) * radius * 2.2 * jitter,
+      Math.cos(theta) * radius * shellRadius,
+      y * shellRadius,
+      Math.sin(theta) * radius * shellRadius,
     )
   }
 
@@ -48,7 +48,7 @@ function buildTorusKnot(count, random) {
   const out = new Float32Array(count * 3)
   const p = 2
   const q = 3
-  const scale = 0.72
+  const scale = 0.88
 
   for (let i = 0; i < count; i += 1) {
     const u = (i / count) * TAU * p
@@ -62,12 +62,12 @@ function buildTorusKnot(count, random) {
 
     const cx = scale * radius * cosU
     const cy = scale * radius * sinU
-    const cz = scale * sinQu * 1.25
+    const cz = scale * sinQu * 1.35
 
     const [tx, ty, tz] = normalize(
       scale * (derivative * cosU - radius * sinU),
       scale * (derivative * sinU + radius * cosU),
-      scale * (q / p) * cosQu * 1.25,
+      scale * (q / p) * cosQu * 1.35,
     )
 
     let [nx, ny, nz] = normalize(-tz, 0, tx)
@@ -77,7 +77,7 @@ function buildTorusKnot(count, random) {
     const by = tz * nx - tx * nz
     const bz = tx * ny - ty * nx
     const angle = random() * TAU
-    const tube = 0.1 + random() * 0.16
+    const tube = 0.16 + random() * 0.24
     const cosA = Math.cos(angle) * tube
     const sinA = Math.sin(angle) * tube
 
@@ -115,8 +115,8 @@ function buildLaptop(count, random) {
 }
 
 function shieldWidth(y) {
-  if (y > -0.45) return 1.55
-  return Math.max(0.04, 1.55 * ((y + 1.95) / 1.5))
+  if (y > -0.55) return 2.1
+  return Math.max(0.06, 2.1 * ((y + 2.45) / 1.9))
 }
 
 function buildShield(count, random) {
@@ -125,30 +125,30 @@ function buildShield(count, random) {
   for (let i = 0; i < count; i += 1) {
     const selector = random()
 
-    if (selector < 0.34) {
-      const y = -1.92 + random() * 3.42
+    if (selector < 0.36) {
+      const y = -2.42 + random() * 4.32
       const side = random() < 0.5 ? -1 : 1
-      write(out, i, side * shieldWidth(y), y, (random() - 0.5) * 0.06)
+      write(out, i, side * shieldWidth(y), y, (random() - 0.5) * 0.12)
       continue
     }
 
-    if (selector < 0.72) {
-      const y = -1.85 + random() * 3.22
-      const x = (random() * 2 - 1) * shieldWidth(y) * 0.94
-      write(out, i, x, y, (random() - 0.5) * 0.08)
+    if (selector < 0.74) {
+      const y = -2.32 + random() * 4.12
+      const x = (random() * 2 - 1) * shieldWidth(y) * 0.96
+      write(out, i, x, y, (random() - 0.5) * 0.14)
       continue
     }
 
     if (random() < 0.58) {
-      const x = (random() * 2 - 1) * 0.66
-      const y = -0.92 + random() * 0.7
-      const insideKeyhole = Math.abs(x) < 0.17 && y < -0.55 && y > -0.82
-      write(out, i, x, y, insideKeyhole ? 0.22 : 0.3)
+      const x = (random() * 2 - 1) * 0.88
+      const y = -1.15 + random() * 0.88
+      const insideKeyhole = Math.abs(x) < 0.22 && y < -0.68 && y > -1.04
+      write(out, i, x, y, insideKeyhole ? 0.28 : 0.38)
     } else {
       const angle = Math.PI * (0.08 + random() * 0.84)
-      const x = Math.cos(angle) * 0.54
-      const y = -0.22 + Math.sin(angle) * 0.58
-      write(out, i, x, y, 0.3)
+      const x = Math.cos(angle) * 0.72
+      const y = -0.26 + Math.sin(angle) * 0.76
+      write(out, i, x, y, 0.38)
     }
   }
 
@@ -163,11 +163,30 @@ function buildWave(count, random) {
   for (let i = 0; i < count; i += 1) {
     const column = i % columns
     const row = Math.floor(i / columns)
-    const x = (column / Math.max(1, columns - 1) - 0.5) * 8.4
-    const y = (row / Math.max(1, rows - 1) - 0.5) * 4.6
-    const z = Math.sin(x * 1.15) * 0.42 + Math.cos(y * 1.8) * 0.24
+    const x = (column / Math.max(1, columns - 1) - 0.5) * 9.2
+    const y = (row / Math.max(1, rows - 1) - 0.5) * 5.0
+    const z = Math.sin(x * 1.1) * 0.48 + Math.cos(y * 1.7) * 0.28
 
-    write(out, i, x, y, z + (random() - 0.5) * 0.03)
+    write(out, i, x, y, z + (random() - 0.5) * 0.05)
+  }
+
+  return out
+}
+
+function buildIntroOffset(count, random) {
+  const out = new Float32Array(count * 3)
+
+  for (let i = 0; i < count; i += 1) {
+    const theta = random() * TAU
+    const phi = Math.acos(2 * random() - 1)
+    const dist = 2.0 + random() * 3.0
+    write(
+      out,
+      i,
+      Math.sin(phi) * Math.cos(theta) * dist,
+      Math.cos(phi) * dist,
+      Math.sin(phi) * Math.sin(theta) * dist,
+    )
   }
 
   return out
@@ -182,6 +201,7 @@ export function createShapeTargets(count) {
     laptop: buildLaptop(count, random),
     shield: buildShield(count, random),
     wave: buildWave(count, random),
+    introOffset: buildIntroOffset(count, random),
     random: Float32Array.from({ length: count }, () => random()),
   }
 }

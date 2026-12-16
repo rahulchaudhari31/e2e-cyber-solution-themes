@@ -1,4 +1,4 @@
-﻿import { getEnvConfig } from './config/env.js'
+import { getEnvConfig } from './config/env.js'
 import { createApp } from './app.js'
 
 const config = getEnvConfig()

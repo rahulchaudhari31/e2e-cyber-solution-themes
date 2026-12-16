@@ -1,4 +1,4 @@
-﻿import { Link } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import NewsletterForm from './NewsletterForm'
 import { content } from '../data/content'
 

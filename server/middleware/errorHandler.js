@@ -1,4 +1,4 @@
-﻿export function apiNotFoundHandler(req, res) {
+export function apiNotFoundHandler(req, res) {
   res.status(404).json({
     ok: false,
     error: {

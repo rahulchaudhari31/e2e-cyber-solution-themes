@@ -1,4 +1,4 @@
-﻿export const contactPage = {
+export const contactPage = {
   seo: {
     title: "Contact E2E Cyber Solutions",
     description:

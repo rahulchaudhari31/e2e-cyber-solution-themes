@@ -1,4 +1,4 @@
-﻿import { useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { services } from '../data/services'
 import { contactPage } from '../data/pages'
 
@@ -73,7 +73,7 @@ export default function ContactForm() {
     setStatusMessage('')
     try {
       const apiBase = (import.meta.env.VITE_API_BASE || '').replace(/\/$/, '')
-      const res = await fetch(${apiBase}/api/contact, {
+      const res = await fetch(`${apiBase}/api/contact`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(values),
